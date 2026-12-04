@@ -50,9 +50,12 @@ class ExperimentConfig:
             raise ValueError('Unknown, duplicate, or empty metric list')
         for method in self.methods:
             make_method(method.name, method.parameters)  # fail before starting a run
-            needs_market = method.name == 'market_relative_brier' or (
-                method.name == 'collabeval_brier' and
-                (method.parameters.get('predictor') == 'market' or not self.simulation.anchor_epsilons))
+            needs_market = method.name in (
+                'market_relative_brier', 'market_fixed_effects_brier'
+                ) or (
+                    method.name == 'collabeval_brier' and
+                    (method.parameters.get('predictor') == 'market' or not self.simulation.anchor_epsilons)
+                )
             if needs_market and not self.simulation.market.enabled:
                 raise ValueError(f'Enable simulation.market for {method.name}')
 
