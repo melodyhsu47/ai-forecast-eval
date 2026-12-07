@@ -1,7 +1,7 @@
 import numpy as np
-from scipy.sparse.csgraph import connected_components
+#from scipy.sparse.csgraph import connected_components
 
-from ..contracts import RankingResult
+from ..contracts import RankingResult, ObservedForecasts
 from .base import RankingMethod
 from .fixed_effects_brier import FixedEffectsBrier
 
