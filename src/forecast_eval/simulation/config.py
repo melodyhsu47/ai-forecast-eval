@@ -34,10 +34,31 @@ class ForecasterConfig:
     epsilons: Tuple[float, ...] = tuple(i / 200 for i in range(30))
     sign_policy: str = 'independent_symmetric'
     second_domain_epsilons: Tuple[float, ...] = ()
+    shared_sign_probability: float = 0.0
 
     def __post_init__(self):
-        if self.generator not in ('additive_error', 'two_domain_error', 'mixed_two_domain_error') or self.sign_policy != 'independent_symmetric':
+        if self.generator not in (
+            'additive_error',
+            'two_domain_error',
+            'mixed_two_domain_error'
+        ) or self.sign_policy not in (
+            'independent_symmetric',
+            'correlated_symmetric'
+        ):
             raise ValueError('Unknown forecaster generator or sign policy')
+
+        probability(
+            self.shared_sign_probability,
+            'shared_sign_probability'
+        )
+
+        if (
+            self.sign_policy == 'independent_symmetric'
+            and self.shared_sign_proability != 0
+        ):
+            raise ValueError(
+                'Nonzero shared_sign_probability requires correlated_symmetric'
+            )
         if len(self.epsilons) < 2:
             raise ValueError('At least two forecasters are required')
         if self.generator in ('two_domain_error', 'mixed_two_domain_error'):

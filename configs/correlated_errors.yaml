@@ -1,0 +1,41 @@
+seed: 1234
+replicates: 200
+mode: resample_world
+
+simulation:
+  events:
+    count: 1000
+    probability_range: [0.2, 0.8]
+
+  forecasters:
+    generator: additive_error
+    sign_policy: correlated_symmetric
+    shared_sign_probability: 0.5
+
+  participation:
+    mechanism: random
+    observation_probability: 0.5
+
+  market:
+    enabled: true
+    epsilon: 0.1
+
+methods:
+  - name: mean_brier
+  - name: peer_brier
+  - name: market_relative_brier
+  - name: fixed_effects_brier
+  - name: market_fixed_effects_brier
+
+
+
+
+
+
+
+
+
+
+
+
+
