@@ -14,13 +14,13 @@ def generate_forecasts(probabilities, config: ForecasterConfig, rng: np.random.G
             rng.random(signs.shape) < config.shared_sign_probability
         )
 
-    signs = np.where(use_common, common[None,:], signs)
+        signs = np.where(use_common, common[None,:], signs)
     
     magnitudes = np.asarray(config.epsilons)[:, None]
     if config.generator in ('two_domain_error', 'mixed_two_domain_error'):
         if config.generator == 'mixed_two_domain_error' and topics is None:
             raise ValueError('Missing event topics')
-        second_domain = topics if topics is not None else np.arange(len(probabilities)) >= len(probabilities) // 2
+        second_domain = (topics if topics is not None else np.arange(len(probabilities)) >= len(probabilities) // 2)
         magnitudes = np.where(second_domain, np.asarray(config.second_domain_epsilons)[:, None], magnitudes)
     return probabilities[None, :] + magnitudes * signs
 

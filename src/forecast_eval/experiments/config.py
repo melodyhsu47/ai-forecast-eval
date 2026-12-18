@@ -51,7 +51,8 @@ class ExperimentConfig:
         for method in self.methods:
             make_method(method.name, method.parameters)  # fail before starting a run
             needs_market = method.name in (
-                'market_relative_brier', 'market_fixed_effects_brier'
+                    'market_relative_brier',
+                    'market_fixed_effects_brier'
                 ) or (
                     method.name == 'collabeval_brier' and
                     (method.parameters.get('predictor') == 'market' or not self.simulation.anchor_epsilons)

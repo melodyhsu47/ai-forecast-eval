@@ -54,7 +54,7 @@ class ForecasterConfig:
 
         if (
             self.sign_policy == 'independent_symmetric'
-            and self.shared_sign_proability != 0
+            and self.shared_sign_probability != 0
         ):
             raise ValueError(
                 'Nonzero shared_sign_probability requires correlated_symmetric'

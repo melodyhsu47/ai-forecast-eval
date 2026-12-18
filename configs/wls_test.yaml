@@ -1,0 +1,89 @@
+seed: 1234
+replicates: 200
+mode: resample_world
+
+simulation:
+  events:
+    count: 1000
+    probability_range: [0.2, 0.8]
+
+  forecasters:
+    generator: additive_error
+
+  participation:
+    mechanism: random
+    observation_probability: 0.5
+
+  market:
+    enabled: true
+    epsilon: 0.1
+
+methods:
+  - name: mean_brier
+
+  - name: fixed_effects_brier
+
+  - name: weighted_fixed_effects_brier
+    label: wls_uniform
+    parameters:
+      weighting: uniform
+
+  - name: weighted_fixed_effects_brier
+    label: wls_forecaster
+    parameters:
+      weighting: forecaster
+      variance_floor: 0.0001
+
+  - name: weighted_fixed_effects_brier
+    label: wls_market_event
+    parameters:
+      weighting: market_event
+      event_floor: 0.01
+
+  - name: weighted_fixed_effects_brier
+    label: wls_combined
+    parameters:
+      weighting: forecaster_market
+      variance_floor: 0.0001
+      event_floor: 0.01
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
